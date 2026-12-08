@@ -23,7 +23,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 #splash .logo{width:110px;height:128px;animation:intro 1.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes intro{0%{opacity:0;transform:scale(.9);filter:blur(8px) drop-shadow(0 0 0 rgba(255,255,255,0))}60%{opacity:1;filter:blur(0) drop-shadow(0 0 26px rgba(255,255,255,.35))}100%{opacity:1;transform:scale(1);filter:blur(0) drop-shadow(0 0 20px rgba(255,255,255,.25))}}
 #login{align-items:center;justify-content:center;padding:24px}
-#login .logo{width:84px;height:98px;margin-bottom:18px;filter:drop-shadow(0 0 18px rgba(255,255,255,.25))}
+#login .logo{width:84px;height:95px;margin-bottom:18px;filter:drop-shadow(0 0 18px rgba(255,255,255,.25))}
 #login h1{font-size:22px;font-weight:500;margin:0 0 4px}
 #login p{margin:0 0 26px;color:var(--dim)}
 #lf{width:min(340px,100%);display:flex;flex-direction:column;gap:10px}
@@ -40,8 +40,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 #log{flex:1;overflow-y:auto;scrollbar-width:none}
 #inner{width:min(720px,100%);margin:0 auto;padding:28px 20px;display:flex;flex-direction:column;gap:22px}
 .row{display:flex;gap:14px;align-items:flex-start;max-width:90%}
-.row .cipher{width:22px;height:26px;margin-top:1px;flex:none;fill:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
-.row.thinking .cipher{animation:pulse 1.2s ease-in-out infinite}
+.row .ergo{width:24px;height:27px;margin-top:1px;flex:none;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
+.row.thinking .ergo{animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
 .row p{margin:0;color:#c3c2c0}
 .me{align-self:flex-end;background:var(--bubble);border:1px solid var(--line);padding:10px 15px;border-radius:18px;max-width:80%}
@@ -59,13 +59,22 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 .said{margin-top:34px;font-size:20px;min-height:30px;text-align:center;padding:0 28px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
 .stop{position:absolute;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border:2px solid var(--accent);display:grid;place-items:center}
 .stop::after{content:"";width:14px;height:14px;border-radius:4px;background:var(--accent)}
-@media (prefers-reduced-motion:reduce){.think{animation:none;color:#aaa!important}.row.thinking .cipher{animation:none}#splash .logo{animation:none}.screen{transition:none}}
+@media (prefers-reduced-motion:reduce){.think{animation:none;color:#aaa!important}.row.thinking .ergo{animation:none}#splash .logo{animation:none}.screen{transition:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="arm" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8F8F8F"/></linearGradient>
+<radialGradient id="bead" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#CFCFCF"/><stop offset="1" stop-color="#4A4A4A"/></radialGradient>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
 <symbol id="mark" viewBox="0 0 240 280"><path d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z"/><path d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z"/><rect x="64" y="130" width="2.5" height="44" rx="1.25"/><path d="M 121 103 L 127 103 L 107 159 L 101 159 Z"/><path d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z"/><rect x="161.5" y="130" width="2.5" height="36" rx="1.25"/><rect x="137" y="194" width="2.5" height="58" rx="1.25"/></symbol>
-<symbol id="cipher" viewBox="0 0 240 280"><g fill="#FFFFFF"><path d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z"/><path d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z"/><rect x="64" y="130" width="2.5" height="44" rx="1.25"/><path d="M 121 103 L 127 103 L 107 159 L 101 159 Z"/><path d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z"/><rect x="161.5" y="130" width="2.5" height="36" rx="1.25"/><rect x="137" y="194" width="2.5" height="58" rx="1.25"/></g></symbol>
+<symbol id="ergo" viewBox="46 28 162 184">
+<g fill="#FFFFFF" opacity="0.28" filter="url(#glow)"><rect x="62" y="44" width="20" height="152" rx="10"/><rect x="62" y="44" width="118" height="20" rx="10"/><rect x="62" y="110" width="84" height="20" rx="10"/><rect x="62" y="176" width="100" height="20" rx="10"/><circle cx="178" cy="120" r="14"/></g>
+<g fill="url(#arm)"><rect x="62" y="44" width="20" height="152" rx="10"/><rect x="62" y="44" width="118" height="20" rx="10"/><rect x="62" y="110" width="84" height="20" rx="10"/><rect x="62" y="176" width="100" height="20" rx="10"/></g>
+<circle cx="178" cy="120" r="14" fill="url(#bead)"/>
+</symbol>
 </svg>
 
 <main class="screen" id="splash" aria-label="Ergo">
@@ -73,7 +82,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 </main>
 
 <main class="screen" id="login" hidden>
-  <svg class="logo" viewBox="20 40 180 230" role="img" aria-label="Ergo logo"><use href="#mark"/></svg>
+  <svg class="logo" viewBox="46 28 162 184" role="img" aria-label="Ergo logo"><use href="#ergo"/></svg>
   <h1>Sign in to Ergo</h1>
   <p>Enter your details to continue.</p>
   <form id="lf" onsubmit="return false">
@@ -86,7 +95,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 
 <section class="screen" id="chat" hidden aria-label="Chat with Ergo">
   <header>
-    <svg class="logo" viewBox="20 40 180 230" aria-hidden="true"><use href="#mark"/></svg>
+    <svg class="logo" viewBox="46 28 162 184" aria-hidden="true"><use href="#ergo"/></svg>
     <b>Ergo</b>
     <div class="sp">
       <button class="icon" id="reset" aria-label="New chat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button>
@@ -124,8 +133,8 @@ const replies=[
   "Sorry, I can’t reply to new messages at the moment. Check back soon and I’ll be ready."
 ];
 let n=0;
-const cipher=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','cipher');s.setAttribute('viewBox','0 0 240 280');s.setAttribute('aria-hidden','true');const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#cipher');s.append(u);return s};
-function agent(text,cls){const r=document.createElement('div');r.className='row'+(cls==='think'?' thinking':'');const p=document.createElement('p');p.textContent=text;if(cls)p.className=cls;r.append(cipher(),p);inner.append(r);log.scrollTop=log.scrollHeight;return r}
+const ergoLogo=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ergo');s.setAttribute('viewBox','46 28 162 184');s.setAttribute('aria-hidden','true');const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#ergo');s.append(u);return s};
+function agent(text,cls){const r=document.createElement('div');r.className='row'+(cls==='think'?' thinking':'');const p=document.createElement('p');p.textContent=text;if(cls)p.className=cls;r.append(ergoLogo(),p);inner.append(r);log.scrollTop=log.scrollHeight;return r}
 function user(t){const d=document.createElement('div');d.className='me';d.textContent=t;inner.append(d);log.scrollTop=log.scrollHeight}
 function reset(){inner.innerHTML='';n=0;agent("Hi, I’m Ergo. Type a message or tap the mic to talk.")}
 function send(){

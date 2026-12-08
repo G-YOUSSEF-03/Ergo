@@ -4,10 +4,10 @@ A single-file, static prototype of **Ergo**, an AI agent interface. It recreates
 
 ## Features
 
-- **Splash intro** — the Ergo logo animates in for 2 seconds on load, then the login screen appears.
+- **Splash intro** — the Cipher logo animates in for 2 seconds on load, then the login screen appears.
 - **Login screen** — email/password form plus a "Continue without an account" guest button (any input works in the prototype).
 - **Chat screen** — message log with user bubbles and agent replies, a reset/new-chat button, sign out, and an input bar with send and mic controls.
-- **Thinking state** — while the agent is "thinking", its white **Cipher** logo pulses next to a shimmering "Thinking…" label.
+- **Thinking state** — while the agent is "thinking", its **Ergo** logo pulses next to a shimmering "Thinking…" label.
 - **Voice mode** — full-screen black overlay with an animated waveform, a live captioned transcript, and a stop control (also closable with `Esc`).
 - **Placeholder replies** — Ergo is not connected to a model yet, so it apologises and asks you to check back later.
 
@@ -16,8 +16,9 @@ A single-file, static prototype of **Ergo**, an AI agent interface. It recreates
 | File | Purpose |
 | --- | --- |
 | `index.html` | The entire app: markup, styles and scripts inline. |
-| `Cipher.svg` | White Cipher logo (source for the `#cipher` symbol used in chat). |
-| `favicon.svg` | Browser tab icon: the Cipher logo on a dark rounded tile. |
+| `Cipher.svg` | White Cipher logo (source for the `#mark` symbol used in the splash intro only). |
+| `Ergo.svg` | Main Ergo logo (source for the `#ergo` symbol used in the login, header and chat avatars). |
+| `favicon.svg` | Browser tab icon: the Ergo logo on a dark rounded tile. |
 
 ## Usage
 
