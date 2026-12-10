@@ -1,31 +1,39 @@
 # Ergo
 
-A single-file, static prototype of **Ergo**, an AI agent interface. It recreates the look and feel of a dark, full-page chat app — no build step, no dependencies, just open `index.html` in a browser.
+AI agent interface, built with Vite + React + TypeScript.
 
-## Features
-
-- **Splash intro** — the Cipher logo animates in for 2 seconds on load, then the login screen appears.
-- **Login screen** — email/password form plus a "Continue without an account" guest button (any input works in the prototype).
-- **Chat screen** — message log with user bubbles and agent replies, a reset/new-chat button, sign out, and an input bar with send and mic controls.
-- **Thinking state** — while the agent is "thinking", its **Ergo** logo pulses next to a shimmering "Thinking…" label.
-- **Voice mode** — full-screen black overlay with an animated waveform, a live captioned transcript, and a stop control (also closable with `Esc`).
-- **Placeholder replies** — Ergo is not connected to a model yet, so it apologises and asks you to check back later.
-
-## Files
-
-| File | Purpose |
-| --- | --- |
-| `index.html` | The entire app: markup, styles and scripts inline. |
-| `Cipher.svg` | White Cipher logo (source for the `#mark` symbol used in the splash intro only). |
-| `Ergo.svg` | Main Ergo logo (source for the `#ergo` symbol used in the login, header and chat avatars). |
-| `favicon.svg` | Browser tab icon: the Ergo logo on a dark rounded tile. |
-
-## Usage
-
-Open `index.html` directly in any modern browser, or serve the folder with any static file server:
+## Run it
 
 ```sh
-npx serve .
+npm install
+npm run dev      # http://localhost:5173
+```
+
+Production build:
+
+```sh
+npm run build    # type-check + bundle into dist/
+npm run preview
+```
+
+## Structure
+
+```
+index.html            # Vite entry
+src/
+  main.tsx            # React root
+  App.tsx             # screen router (splash → login → chat → voice)
+  styles.css          # all app styles
+  types.ts            # Screen / Message types
+  lib/agent.ts        # askErgo(): replace this to connect a real model
+  components/
+    Splash.tsx        # 2s intro animation
+    Login.tsx         # sign-in form + guest entry
+    Chat.tsx          # message log, input bar, reset / sign out
+    Voice.tsx         # waveform, live transcript, stop (Esc)
+    Logo.tsx          # Ergo logo + splash monogram
+    icons.tsx         # inline SVG icons
+public/favicon.svg
 ```
 
 ## Notes
@@ -33,3 +41,4 @@ npx serve .
 - Layout is responsive and uses `env(safe-area-inset-*)` for notched devices.
 - Animations respect `prefers-reduced-motion`.
 - The theme is dark-only by design.
+- Placeholder replies come from `src/lib/agent.ts` until a model is connected.
